@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VillaNova — Détails de l'événement culturel. Toutes les informations : dates, lieu, tarifs et description.">
+  <meta name="theme-color" content="#0B0D1A">
+  <title>VillaNova — Détail événement</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link" id="skip-link-detail">Aller au contenu principal</a>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="site-header" id="site-header-detail" role="banner">
+    <nav class="nav" aria-label="Navigation principale" id="main-nav-detail">
+      <a href="index.html" class="nav__logo" id="nav-logo-detail" aria-label="VillaNova — Accueil">
+        <span class="nav__logo-icon" aria-hidden="true">🏛</span>
+        <span class="nav__logo-text">VillaNova</span>
+      </a>
+
+      <a href="index.html" class="nav__back-btn" id="back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 12H5m0 0l7 7m-7-7l7-7"/>
+        </svg>
+        <span>Retour aux événements</span>
+      </a>
+
+      <button class="nav__a11y-btn" id="nav-a11y-detail" aria-label="Options d'accessibilité" title="Accessibilité">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="2.5"/>
+          <path d="M12 7v5m0 0l-4 7m4-7l4 7M6 11h12"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- Loader skeleton for detail page -->
+    <div class="detail-loader" id="detail-loader" role="status" aria-label="Chargement de l'événement">
+      <div class="detail-loader__hero" aria-hidden="true"></div>
+      <div class="detail-loader__content">
+        <div class="detail-loader__title" aria-hidden="true"></div>
+        <div class="detail-loader__tags" aria-hidden="true"></div>
+        <div class="detail-loader__body" aria-hidden="true"></div>
+        <div class="detail-loader__body" aria-hidden="true"></div>
+      </div>
+      <span class="sr-only">Chargement de l'événement en cours…</span>
+    </div>
+
+    <!-- Event detail — populated via JS -->
+    <article class="event-detail" id="event-detail" hidden>
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane">
+        <ol class="breadcrumb__list" role="list">
+          <li class="breadcrumb__item"><a href="index.html" class="breadcrumb__link">Accueil</a></li>
+          <li class="breadcrumb__item"><a href="index.html#events-section" class="breadcrumb__link">Événements</a></li>
+          <li class="breadcrumb__item" aria-current="page"><span class="breadcrumb__current" id="breadcrumb-title">—</span></li>
+        </ol>
+      </nav>
+
+      <!-- Hero Image -->
+      <div class="event-detail__hero" id="event-hero">
+        <picture>
+          <img
+            src=""
+            alt=""
+            class="event-detail__image"
+            id="event-image"
+            loading="lazy"
+            decoding="async"
+          >
+        </picture>
+        <div class="event-detail__hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <!-- Event Header -->
+      <div class="event-detail__header">
+        <h1 class="event-detail__title" id="event-title"></h1>
+        <div class="event-detail__tags" id="event-tags" aria-label="Catégories de l'événement"></div>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="event-detail__body">
+        <!-- Left: Description -->
+        <div class="event-detail__description" id="event-description"></div>
+
+        <!-- Right: Sidebar info card -->
+        <aside class="event-detail__sidebar" aria-label="Informations pratiques">
+          <div class="info-card" id="info-card">
+
+            <div class="info-card__item" id="info-date">
+              <svg class="info-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <div>
+                <span class="info-card__label">Date</span>
+                <span class="info-card__value" id="info-date-value">—</span>
+              </div>
+            </div>
+
+            <div class="info-card__item" id="info-location">
+              <svg class="info-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <span class="info-card__label">Lieu</span>
+                <span class="info-card__value" id="info-location-value">—</span>
+              </div>
+            </div>
+
+            <div class="info-card__item" id="info-price">
+              <svg class="info-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+              <div>
+                <span class="info-card__label">Tarif</span>
+                <span class="info-card__value" id="info-price-value">—</span>
+              </div>
+            </div>
+
+            <a href="#" class="btn btn--primary btn--full" id="event-register-btn" target="_blank" rel="noopener noreferrer">
+              En savoir plus
+            </a>
+
+            <!-- Share buttons -->
+            <div class="info-card__share" aria-label="Partager cet événement">
+              <span class="info-card__share-label">Partager :</span>
+              <button class="info-card__share-btn" id="share-copy" aria-label="Copier le lien">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </article>
+
+    <!-- Error state -->
+    <div class="event-detail__error" id="event-error" role="alert" hidden>
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+      </svg>
+      <h2 class="event-detail__error-title">Événement introuvable</h2>
+      <p class="event-detail__error-text">Cet événement n'existe pas ou a été supprimé.</p>
+      <a href="index.html" class="btn btn--primary">Retour à l'accueil</a>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="site-footer-detail" role="contentinfo">
+    <div class="footer__content">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">🏛</span>
+        <span class="footer__name">VillaNova</span>
+        <p class="footer__tagline">La culture à portée de main.</p>
+      </div>
+      <nav class="footer__links" aria-label="Liens du pied de page">
+        <a href="index.html" class="footer__link">Accueil</a>
+        <a href="index.html#events-section" class="footer__link">Événements</a>
+        <a href="#about-section" class="footer__link">À propos</a>
+      </nav>
+      <div class="footer__eco">
+        <span class="footer__eco-badge" aria-label="Site éco-responsable">
+          🌱 Site éco-responsable
+        </span>
+      </div>
+    </div>
+    <p class="footer__copyright">&copy; 2025 VillaNova. Tous droits réservés.</p>
+  </footer>
+
+  <script src="js/event.js" defer></script>
+</body>
+</html>
