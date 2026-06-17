@@ -1,0 +1,254 @@
+// ============================================
+// VillaNova — Event Detail Page
+// ============================================
+
+.event-detail {
+  @include container;
+  padding-top: $space-lg;
+
+  &[hidden] { display: none; }
+
+  &__hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    margin-bottom: $space-lg;
+    background: $color-bg-elevated;
+
+    @include desktop { aspect-ratio: 16 / 6; }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+  }
+
+  &__header {
+    margin-bottom: $space-xl;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: $space-sm;
+    color: $color-text-primary;
+    line-height: 1.1;
+    @include tablet { font-size: 2.5rem; }
+    @include desktop { font-size: 3rem; }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+    padding-bottom: $space-3xl;
+
+    @include desktop {
+      grid-template-columns: 1fr 360px;
+    }
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: $color-text-secondary;
+
+    p { margin-bottom: $space-md; }
+    p:last-child { margin-bottom: 0; }
+  }
+
+  // Error state
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-3xl $space-md;
+    text-align: center;
+
+    &[hidden] { display: none; }
+  }
+
+  &__error-title {
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  &__error-text {
+    color: $color-text-secondary;
+  }
+}
+
+// --- Breadcrumb ---
+.breadcrumb {
+  padding: 0 0 $space-md 0;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-xs;
+    font-size: 0.8125rem;
+    color: $color-text-tertiary;
+  }
+
+  &__item {
+    &:not(:last-child)::after {
+      content: '›';
+      margin-left: $space-xs;
+    }
+  }
+
+  &__link {
+    color: $color-accent-coral;
+    font-weight: 500;
+    @include transition(color);
+    &:hover { color: darken($color-accent-coral, 10%); }
+  }
+
+  &__current {
+    color: $color-text-secondary;
+  }
+}
+
+// --- Info Card (sidebar) ---
+.info-card {
+  background: white;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  position: sticky;
+  top: 5rem;
+  box-shadow: $shadow-card;
+  border: 1px solid rgba(0,0,0,0.05);
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-sm;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: $color-accent-coral;
+    margin-top: 2px;
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.75rem;
+    color: $color-text-tertiary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  &__value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__share {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding-top: $space-md;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  &__share-label {
+    font-size: 0.8125rem;
+    color: $color-text-tertiary;
+    font-weight: 600;
+  }
+
+  &__share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-full;
+    color: $color-text-secondary;
+    background: $color-bg-elevated;
+    @include transition(color, background-color);
+
+    &:hover {
+      color: $color-accent-coral;
+      background: rgba($color-accent-coral, 0.1);
+    }
+  }
+}
+
+// --- Tag pill (detail page) ---
+.tag-pill {
+  display: inline-block;
+  padding: $space-xs $space-sm;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: $radius-full;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &--coral { background: rgba($color-accent-coral, 0.15); color: darken($color-accent-coral, 10%); }
+  &--teal { background: rgba($color-accent-teal, 0.15); color: darken($color-accent-teal, 30%); }
+  &--amber { background: rgba($color-accent-amber, 0.15); color: darken($color-accent-amber, 40%); }
+  &--lavender { background: rgba($color-accent-lavender, 0.15); color: darken($color-accent-lavender, 20%); }
+}
+
+// --- Detail Loader ---
+.detail-loader {
+  @include container;
+  padding-block: $space-xl;
+
+  &[hidden] { display: none; }
+
+  &__hero {
+    @include skeleton;
+    aspect-ratio: 16 / 7;
+    margin-bottom: $space-lg;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__title {
+    @include skeleton;
+    height: 2.5rem;
+    width: 60%;
+  }
+
+  &__tags {
+    @include skeleton;
+    height: 1.5rem;
+    width: 30%;
+  }
+
+  &__body {
+    @include skeleton;
+    height: 1rem;
+    width: 100%;
+  }
+}

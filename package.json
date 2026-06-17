@@ -1,0 +1,26 @@
+{
+  "name": "rorolesbonplan",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass:build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map --silence-deprecation=import",
+    "sass:watch": "sass assets/scss/main.scss assets/css/main.css --watch --silence-deprecation=import",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rovenmelloul/Rorolesbonplan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rovenmelloul/Rorolesbonplan/issues"
+  },
+  "homepage": "https://github.com/rovenmelloul/Rorolesbonplan#readme",
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}

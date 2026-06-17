@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VillaNova — Découvrez les événements culturels de votre ville. Concerts, festivals, expositions et spectacles près de chez vous.">
+  <meta name="theme-color" content="#0B0D1A">
+  <title>VillaNova — Événements culturels de votre ville</title>
+
+  <!-- Éco-conception : preconnect pour Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Skip to content — Accessibilité -->
+  <a href="#main-content" class="skip-link" id="skip-link">Aller au contenu principal</a>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" aria-label="Navigation principale" id="main-nav">
+      <a href="index.html" class="nav__logo" id="nav-logo" aria-label="VillaNova — Accueil">
+        <span class="nav__logo-icon" aria-hidden="true">🏛</span>
+        <span class="nav__logo-text">VillaNova</span>
+      </a>
+
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu" role="list">
+        <li><a href="index.html" class="nav__link nav__link--active" id="nav-home" aria-current="page">Accueil</a></li>
+        <li><a href="#events-section" class="nav__link" id="nav-events">Événements</a></li>
+        <li><a href="#about-section" class="nav__link" id="nav-about">À propos</a></li>
+      </ul>
+
+      <button class="nav__a11y-btn" id="nav-a11y" aria-label="Options d'accessibilité" title="Accessibilité">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="2.5"/>
+          <path d="M12 7v5m0 0l-4 7m4-7l4 7M6 11h12"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- === HERO SECTION === -->
+    <section class="hero" id="hero-section" aria-labelledby="hero-title">
+      <!-- Orbes décoratives (éco-conception : CSS pur, pas d'images) -->
+      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-title">
+          Découvrez les événements
+          <span class="hero__title-gradient">de votre ville</span>
+        </h1>
+        <p class="hero__subtitle">Concerts, festivals, expositions et spectacles — tout est ici, en un clic.</p>
+
+        <form class="hero__search" id="search-form" role="search" aria-label="Rechercher un événement">
+          <label for="search-input" class="sr-only">Rechercher un événement</label>
+          <svg class="hero__search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="hero__search-input"
+            placeholder="Rechercher un événement, un lieu..."
+            autocomplete="off"
+          >
+        </form>
+      </div>
+    </section>
+
+    <!-- === FILTERS === -->
+    <section class="filters" id="filters-section" aria-label="Filtrer les événements par catégorie">
+      <div class="filters__container">
+        <button class="filters__pill filters__pill--active" id="filter-all" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filters__pill" id="filter-musique" data-filter="musique" aria-pressed="false">Musique</button>
+        <button class="filters__pill" id="filter-theatre" data-filter="theatre" aria-pressed="false">Théâtre</button>
+        <button class="filters__pill" id="filter-expos" data-filter="expos" aria-pressed="false">Expos</button>
+        <button class="filters__pill" id="filter-festivals" data-filter="festivals" aria-pressed="false">Festivals</button>
+        <button class="filters__pill" id="filter-sport" data-filter="sport" aria-pressed="false">Sport</button>
+      </div>
+    </section>
+
+    <!-- === EVENTS GRID === -->
+    <section class="events" id="events-section" aria-labelledby="events-heading">
+      <h2 class="events__heading sr-only" id="events-heading">Liste des événements</h2>
+
+      <!-- Loader skeleton (a11y) -->
+      <div class="events__loader" id="events-loader" role="status" aria-label="Chargement des événements">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <span class="sr-only">Chargement des événements en cours…</span>
+      </div>
+
+      <!-- Events will be injected here via JS (createElement) -->
+      <div class="events__grid" id="events-grid" aria-live="polite"></div>
+
+      <!-- Error state -->
+      <div class="events__error" id="events-error" role="alert" hidden>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+        </svg>
+        <p class="events__error-title">Impossible de charger les événements</p>
+        <p class="events__error-text">Vérifiez votre connexion ou réessayez plus tard.</p>
+        <button class="btn btn--primary" id="retry-btn">Réessayer</button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="events__empty" id="events-empty" hidden>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A0A3B5" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <p class="events__empty-text">Aucun événement trouvé pour cette recherche.</p>
+      </div>
+    </section>
+
+    <!-- === ABOUT SECTION === -->
+    <section class="about" id="about-section" aria-labelledby="about-heading">
+      <div class="about__content">
+        <h2 class="about__heading" id="about-heading">À propos de VillaNova</h2>
+        <p class="about__text">
+          VillaNova est une plateforme éco-conçue qui centralise les événements culturels de votre ville.
+          Notre mission : rendre la culture accessible à tous, en un clic, tout en minimisant notre empreinte numérique.
+        </p>
+        <div class="about__badges">
+          <span class="about__badge" aria-label="Site éco-conçu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Éco-conçu
+          </span>
+          <span class="about__badge" aria-label="Accessible WCAG AA">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v5m0 0l-4 7m4-7l4 7M6 11h12"/>
+            </svg>
+            WCAG AA
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__content">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">🏛</span>
+        <span class="footer__name">VillaNova</span>
+        <p class="footer__tagline">La culture à portée de main.</p>
+      </div>
+      <nav class="footer__links" aria-label="Liens du pied de page">
+        <a href="index.html" class="footer__link">Accueil</a>
+        <a href="#events-section" class="footer__link">Événements</a>
+        <a href="#about-section" class="footer__link">À propos</a>
+      </nav>
+      <div class="footer__eco">
+        <span class="footer__eco-badge" aria-label="Site éco-responsable">
+          🌱 Site éco-responsable
+        </span>
+      </div>
+    </div>
+    <p class="footer__copyright">&copy; 2025 VillaNova. Tous droits réservés.</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

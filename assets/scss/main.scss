@@ -1,0 +1,13 @@
+// ============================================
+// VillaNova — Main SCSS Entry Point
+// ============================================
+// Architecture: Variables → Mixins → Base → Components
+
+@import 'variables';
+@import 'mixins';
+@import 'base';
+@import 'nav';
+@import 'hero';
+@import 'events';
+@import 'detail';
+@import 'footer';

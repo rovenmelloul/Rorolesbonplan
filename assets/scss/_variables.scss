@@ -1,0 +1,67 @@
+// ============================================
+// VillaNova — SCSS Variables & Tokens (Le Bonbon Style)
+// ============================================
+
+// --- Couleurs ---
+$color-bg-primary: #FAFAFA;
+$color-bg-surface: #FFFFFF;
+$color-bg-elevated: #F0F0F0;
+
+$color-text-primary: #1A1A1A;
+$color-text-secondary: #555555;
+$color-text-tertiary: #888888;
+
+$color-accent-coral: #FF385C; // Le Bonbon pink/red
+$color-accent-amber: #FFB347;
+$color-accent-teal: #2DD4BF;
+$color-accent-lavender: #A78BFA;
+
+$color-success: #22C55E;
+$color-error: #EF4444;
+$color-focus: #FF385C;
+
+// --- Gradients ---
+$gradient-hero: linear-gradient(135deg, #FF385C 0%, #FF5A7A 100%);
+$gradient-card-border: none;
+
+// --- Typography ---
+$font-display: 'Outfit', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+// --- Spacing ---
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$space-3xl: 4rem;
+
+// --- Border Radius ---
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-xl: 24px;
+$radius-full: 9999px;
+
+// --- Shadows ---
+$shadow-card: 0 10px 30px rgba(0,0,0,0.05);
+$shadow-elevated: 0 15px 40px rgba(0,0,0,0.1);
+
+// --- Glass ---
+$glass-border: 1px solid rgba(0,0,0,0.05);
+$glass-bg: rgba(255,255,255,0.85);
+
+// --- Transitions ---
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// --- Z-index ---
+$z-nav: 100;
+$z-overlay: 200;
+$z-modal: 300;
+
+// --- Container ---
+$container-max: 1200px;
+$container-padding: $space-md;
