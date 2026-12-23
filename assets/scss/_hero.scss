@@ -1,0 +1,153 @@
+// ============================================
+// VillaNova — Hero Section
+// ============================================
+
+.hero {
+  position: relative;
+  padding: $space-3xl $container-padding;
+  text-align: center;
+  overflow: hidden;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+
+  @include desktop {
+    min-height: 50vh;
+    padding: $space-3xl * 1.5 $container-padding;
+  }
+
+  // --- Decorative orbs (CSS only — éco-conception) ---
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+
+    @include reduced-motion {
+      animation: none !important;
+    }
+  }
+
+  &__orb--1 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba($color-accent-coral, 0.2), transparent 70%);
+    top: -5%;
+    left: -10%;
+    animation: float-orb 20s ease-in-out infinite;
+  }
+
+  &__orb--2 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba($color-accent-teal, 0.15), transparent 70%);
+    top: 10%;
+    right: -8%;
+    animation: float-orb 25s ease-in-out infinite reverse;
+  }
+
+  &__orb--3 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba($color-accent-amber, 0.15), transparent 70%);
+    bottom: -10%;
+    left: 40%;
+    animation: float-orb 18s ease-in-out infinite 5s;
+  }
+
+  // --- Content ---
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 800; // Even bolder for Le Bonbon style
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: $color-text-primary;
+    margin-bottom: $space-md;
+    text-transform: uppercase;
+
+    @include tablet {
+      font-size: 3rem;
+    }
+
+    @include desktop {
+      font-size: 4rem;
+    }
+  }
+
+  &__title-gradient {
+    display: block;
+    background: $gradient-hero;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  &__subtitle {
+    font-size: 1.125rem;
+    color: $color-text-secondary;
+    margin-bottom: $space-xl;
+    max-width: 500px;
+    margin-inline: auto;
+
+    @include desktop {
+      font-size: 1.25rem;
+    }
+  }
+
+  // --- Search bar ---
+  &__search {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    border-radius: $radius-full;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: $space-md;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-tertiary;
+    pointer-events: none;
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: $space-md $space-md $space-md 3rem;
+    font-family: $font-body;
+    font-size: 1rem;
+    color: $color-text-primary;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: $radius-full;
+    @include transition(border-color, box-shadow);
+
+    &::placeholder {
+      color: $color-text-tertiary;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent-coral;
+      box-shadow: 0 0 0 3px rgba($color-accent-coral, 0.15);
+    }
+  }
+}
+
+// --- Float animation for orbs ---
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}

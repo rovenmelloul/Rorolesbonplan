@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VillaNova — Présentation du Projet</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <title>VillaNova — Présentation du Projet & Architecture Frontend</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --coral: #FF385C;
@@ -24,6 +24,7 @@
       margin: 0;
       padding: 0;
       line-height: 1.6;
+      overflow-x: hidden;
     }
     header {
       background: var(--surface);
@@ -60,6 +61,9 @@
       border-radius: var(--radius);
       padding: 2rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.02);
+      min-width: 0;
+      overflow: hidden;
     }
     .card h2 {
       font-size: 1.75rem;
@@ -67,6 +71,9 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      border-bottom: 2px solid rgba(0,0,0,0.02);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
     }
     .grid-2 {
       display: grid;
@@ -74,7 +81,7 @@
       gap: 2rem;
     }
     @media (min-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
     .badge {
       display: inline-block;
@@ -88,6 +95,7 @@
     .b-coral { background: rgba(255, 56, 92, 0.1); color: var(--coral); }
     .b-teal { background: rgba(45, 212, 191, 0.1); color: #115e59; }
     .b-amber { background: rgba(255, 179, 71, 0.1); color: #b45309; }
+    .b-lavender { background: rgba(167, 139, 250, 0.1); color: #6d28d9; }
     
     .tech-list {
       list-style: none;
@@ -137,6 +145,59 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.08);
       border: 1px solid rgba(0,0,0,0.05);
     }
+
+    .code-section {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 1.5rem;
+    }
+    .code-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    pre {
+      background: #1E1E2E;
+      color: #F8F8F2;
+      padding: 1.25rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 0;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+      max-width: 100%;
+    }
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .keyword { color: #FF79C6; font-weight: bold; }
+    .function { color: #50FA7B; }
+    .string { color: #F1FA8C; }
+    .comment { color: #6272A4; font-style: italic; }
+    .number { color: #BD93F9; }
+
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .qr-container {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 <body>
@@ -151,60 +212,66 @@
 
   <div class="container">
     
+    <!-- DIAPO A : ORATEUR & CONTEXTE -->
+    <div class="card" style="border-left: 5px solid var(--coral);">
+      <h2>👤 Présentation de l'Orateur & Contexte</h2>
+      <p>Présentation du candidat et du cadre du projet VillaNova :</p>
+      <div class="grid-2" style="margin-top: 1.5rem; gap: 1.5rem;">
+        <div>
+          <ul class="tech-list">
+            <li><strong>Présentateur :</strong> Roven Melloul</li>
+            <li><strong>Contexte :</strong> Soutenance finale du projet de développement Web Front-End (Dossier Villanova).</li>
+            <li><strong>Rôle :</strong> Développeur unique de l'application.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="tech-list">
+            <li><strong>Objectifs clés :</strong>
+              <ul>
+                <li>Maîtrise du JavaScript moderne natif (ES6+).</li>
+                <li>Intégration d'une API de données réelles (Open Data).</li>
+                <li>Respect strict de l'accessibilité web (WCAG AA/AAA).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO B : LA PROBLÉMATIQUE & LE BESOIN -->
+    <div class="card">
+      <h2>⚠️ La Problématique & Le Besoin Utilisateur</h2>
+      <div class="grid-2" style="margin-top: 1.5rem; gap: 2rem;">
+        <div>
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--coral); margin-bottom: 0.75rem;">La Problématique (Constat)</h3>
+          <ul class="tech-list">
+            <li><strong>Dispersion :</strong> Les informations sur les événements locaux sont éparpillées sur plusieurs sites et réseaux sociaux.</li>
+            <li><strong>Lourdeur technique :</strong> Les agendas culturels actuels chargent trop de scripts tiers, ralentissant l'affichage et consommant de la batterie sur mobile.</li>
+            <li><strong>Incompatibilité & rigidité :</strong> Interfaces peu ergonomiques sur smartphone et filtres nécessitant des rechargements de page.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--teal); margin-bottom: 0.75rem;">Le Besoin Utilisateur</h3>
+          <ul class="tech-list">
+            <li><strong>Ciblage temporel & thématique :</strong> Trouver en 2 clics ce qui se passe aujourd'hui ou à une date précise par catégorie.</li>
+            <li><strong>Partage d'état :</strong> Pouvoir copier/coller l'adresse URL ou la partager tout en conservant les filtres actifs.</li>
+            <li><strong>Légèreté & Fluidité :</strong> Une application fluide, réactive et utilisable sur n'importe quel réseau mobile.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO 1 : CONCEPT -->
     <div class="card">
       <h2>🎯 Le Concept</h2>
       <p><strong>VillaNova</strong> est un agrégateur d'événements culturels dynamique inspiré par l'esthétique éditoriale des magazines tendances comme <em>Le Bonbon</em>. Le site est pensé pour un public jeune (18-40 ans) cherchant à découvrir des concerts, expositions et pièces de théâtre près de chez eux.</p>
       <p>Le projet se distingue par un cahier des charges strict sur trois axes : <strong>l'Éco-conception</strong>, <strong>l'Accessibilité</strong> et le <strong>Vanilla JavaScript</strong>.</p>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>🧠 Architecture JavaScript</h2>
-        <ul class="tech-list">
-          <li><strong>Zéro Framework :</strong> 100% Vanilla JS (ES6+). Aucune dépendance React/Vue pour alléger le poids de la page.</li>
-          <li><strong>Appels API Dynamiques :</strong> Utilisation de <code>fetch</code> et <code>async/await</code> avec un <code>AbortController</code> pour gérer les timeouts.</li>
-          <li><strong>Sécurité DOM :</strong> Interdiction stricte de <code>innerHTML</code>. Tout le rendu se fait via <code>document.createElement</code> pour prévenir les failles XSS.</li>
-          <li><strong>Filtrage & Debounce :</strong> Algorithme de filtrage côté client avec un délai (debounce) sur la barre de recherche pour limiter les calculs.</li>
-          <li><strong>Gestion des erreurs :</strong> Système de <em>fallback</em> robuste qui charge des données hors-ligne si l'API est injoignable.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>🎨 Design System (SASS)</h2>
-        <p>L'interface a été entièrement codée en SASS modulaire selon l'architecture "7-1" :</p>
-        <div style="margin-bottom: 1rem;">
-          <span class="badge b-coral">_variables.scss</span>
-          <span class="badge b-teal">_mixins.scss</span>
-          <span class="badge b-amber">_base.scss</span>
-        </div>
-        <ul class="tech-list">
-          <li><strong>Thème Éditorial :</strong> Typographie audacieuse (Outfit/Inter) et contrastes élevés (WCAG AA).</li>
-          <li><strong>Micro-interactions :</strong> Animations CSS fluides (skeleton loaders, hover cards) optimisées via <code>transform</code>.</li>
-          <li><strong>Responsive :</strong> Approche <em>Mobile First</em> pour garantir une expérience parfaite sur smartphone.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>🌍 Éco-conception & Performances</h2>
-      <p>Le projet respecte les normes environnementales numériques les plus strictes :</p>
-      <ul class="tech-list">
-        <li><strong>Poids drastique :</strong> La page complète (avec images) pèse moins de <strong>1 Mo</strong>. Les images sont compressées et les icônes utilisent du SVG inline.</li>
-        <li><strong>Requêtes minimisées :</strong> Moins de 15 requêtes HTTP au chargement (objectif < 40 largement dépassé).</li>
-        <li><strong>Lazy Loading :</strong> Les images des événements se chargent uniquement lorsqu'elles apparaissent à l'écran (<code>loading="lazy"</code>).</li>
-        <li><strong>Animations écologiques :</strong> Les effets visuels (orbes d'arrière-plan) sont générés en pur CSS. Une media query <code>prefers-reduced-motion</code> désactive les animations pour économiser la batterie et soulager le CPU.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📡 Gestion de l'API (Dashboard Data)</h2>
-      <p>L'application est branchée sur l'<strong>API Open Data de la région Île-de-France</strong>. Ce choix architectural permet d'avoir accès à une base de données en temps réel contenant plus de 50 000 événements authentiques, mis à jour quotidiennement.</p>
-      <p>Les données sont mappées à la volée dans le JS pour correspondre à notre modèle métier interne, rendant l'interface totalement agnostique de la source de données.</p>
-    </div>
-
+    <!-- DIAPO 2 : ART & DESIGN (MOODBOARD) -->
     <div class="card">
       <h2>✨ Direction Artistique & Typographie</h2>
-      <p>Le <strong>Moodboard</strong> a été pensé pour refléter l'ambiance des magazines culturels premium (comme <em>Le Bonbon</em>) : des fonds clairs (off-white) pour laisser respirer l'œil, associés à des couleurs vibrantes (Coral, Teal, Amber) pour le dynamisme.</p>
+      <p>Le <strong>Moodboard</strong> a été pensé pour refléter l'ambiance des magazines culturels premium : des fonds clairs (off-white) pour laisser respirer l'œil, associés à des couleurs vibrantes (Coral, Teal, Amber) pour le dynamisme.</p>
       
       <p><strong>Choix Typographique :</strong></p>
       <ul class="tech-list">
@@ -214,6 +281,7 @@
       <img src="assets/images/maquettes/moodboard.png" alt="Moodboard VillaNova" class="presentation-img" style="max-height: 400px; object-fit: cover;">
     </div>
 
+    <!-- DIAPO 3 : MAQUETTES MOBILE & DESKTOP -->
     <div class="grid-2">
       <div class="card">
         <h2>📱 Maquette Mobile</h2>
@@ -224,6 +292,242 @@
         <h2>💻 Maquette Desktop</h2>
         <p>Sur Desktop, la grille s'étend de manière fluide pour présenter les événements sous forme de "cards" immersives. L'entête (Hero) centralise l'attention sur le moteur de recherche.</p>
         <img src="assets/images/maquettes/maquette_desktop.png" alt="Maquette Desktop" class="presentation-img">
+      </div>
+    </div>
+
+    <!-- DIAPO 4 : ORGANISATION TECHNIQUE ET ARBORESCENCE (NOUVELLE SECTION MANQUANTE) -->
+    <div class="card">
+      <h2>📁 Organisation Technique & Architecture Fichiers</h2>
+      <p>Le projet adopte une structure de répertoires claire et standardisée, facilitant la collaboration et la maintenance :</p>
+      
+      <div class="grid-2" style="margin-top: 1.5rem; gap: 1.5rem;">
+        <div>
+          <h4 style="margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--coral);">Structure du Workspace</h4>
+          <pre style="font-size: 0.8rem; padding: 1rem;"><code>Rorolesbonplan/
+├── index.html            # Portail (Grille événements)
+├── event.html            # Fiche détaillée (Asynchrone)
+├── package.json          # Dépendances et scripts NPM
+├── assets/
+│   ├── css/
+│   │   └── main.css      # CSS final minifié
+│   ├── scss/
+│   │   └── main.scss     # Architecture Sass (7-1)
+│   └── images/           # Visuels et maquettes
+├── js/
+│   ├── app.js            # Logique de l'accueil
+│   └── event.js          # Logique du détail
+└── tâches/               # Documentation pédagogique</code></pre>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--coral);">Workflow & Compilation</h4>
+          <ul class="tech-list" style="font-size: 0.95rem;">
+            <li><strong>Intégration via NPM :</strong> Gestion du compilateur Sass natif (Dart Sass) configuré localement dans <code>package.json</code>.</li>
+            <li><strong>Méthodologie BEM :</strong> Convention de nommage stricte (Block-Element-Modifier) pour éviter les cascades indésirables et garder des sélecteurs plats et rapides à parser.</li>
+            <li><strong>Compilation de Production :</strong> Script de build compressant le CSS pour réduire son poids (<strong>18 Ko</strong> seulement).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO 5 : CODES & DESIGN SYSTEM (SASS) -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>🎨 Design System (SASS)</h2>
+        <p>L'interface a été entièrement codée en SASS modulaire selon l'architecture "7-1" :</p>
+        <div style="margin-bottom: 1rem;">
+          <span class="badge b-coral">_variables.scss</span>
+          <span class="badge b-teal">_mixins.scss</span>
+          <span class="badge b-amber">_base.scss</span>
+        </div>
+        <ul class="tech-list">
+          <li><strong>Thème Éditorial :</strong> Typographies Outfit/Inter et contrastes élevés (WCAG AA).</li>
+          <li><strong>Micro-interactions :</strong> Animations CSS fluides (skeleton loaders, hover cards) optimisées via <code>transform</code>.</li>
+          <li><strong>Responsive :</strong> Approche <em>Mobile First</em> pour garantir une expérience parfaite sur smartphone.</li>
+        </ul>
+
+        <div class="code-section">
+          <div class="code-title">💻 Extrait : SASS Mixins</div>
+          <pre><code><span class="comment">// Focus visible accessible</span>
+<span class="keyword">@mixin</span> focus-visible {
+  <span class="keyword">&amp;</span>:focus-visible {
+    outline: <span class="number">3px</span> solid var(--coral);
+    outline-offset: <span class="number">2px</span>;
+  }
+}
+<span class="comment">// Responsive Mobile-First</span>
+<span class="keyword">@mixin</span> desktop {
+  <span class="keyword">@media</span> (min-width: <span class="number">768px</span>) {
+    <span class="keyword">@content</span>;
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- DIAPO 6 : ARCHITECTURE JS -->
+      <div class="card">
+        <h2>🧠 Architecture JavaScript</h2>
+        <ul class="tech-list">
+          <li><strong>Zéro Framework :</strong> 100% Vanilla JS (ES6+). Aucune dépendance React/Vue pour alléger le poids de la page.</li>
+          <li><strong>Appels API Dynamiques :</strong> Utilisation de <code>fetch</code> et <code>async/await</code> avec un <code>AbortController</code> pour gérer les timeouts.</li>
+          <li><strong>Sécurité DOM :</strong> Interdiction stricte de <code>innerHTML</code>. Tout le rendu se fait via <code>document.createElement</code> pour prévenir les failles XSS.</li>
+          <li><strong>Filtrage & Debounce :</strong> Algorithme de filtrage côté client avec un délai (debounce) sur la barre de recherche pour limiter les calculs.</li>
+          <li><strong>Gestion des erreurs :</strong> Système de <em>fallback</em> robuste qui charge des données hors-ligne si l'API est injoignable.</li>
+        </ul>
+
+        <div class="code-section">
+          <div class="code-title">💻 Extrait : Fetch + AbortController</div>
+          <pre><code><span class="keyword">const</span> controller = <span class="keyword">new</span> <span class="function">AbortController</span>();
+<span class="keyword">const</span> timeoutId = <span class="function">setTimeout</span>(() => controller.<span class="function">abort</span>(), <span class="number">10000</span>);
+<span class="keyword">try</span> {
+  <span class="keyword">const</span> res = <span class="keyword">await</span> <span class="function">fetch</span>(url, { signal: controller.signal });
+  <span class="function">clearTimeout</span>(timeoutId);
+  <span class="keyword">const</span> data = <span class="keyword">await</span> res.<span class="function">json</span>();
+  <span class="function">renderEvents</span>(data.results);
+} <span class="keyword">catch</span> (err) {
+  <span class="function">loadFallbackEvents</span>(); <span class="comment">// Plan B</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO 7 : ACCESSIBILITÉ & SÉCURITÉ -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>♿ Accessibilité & Inclusion (A11y)</h2>
+        <div style="margin-bottom: 1rem;">
+          <span class="badge b-lavender">WCAG AA</span>
+          <span class="badge b-teal">ARIA Roles</span>
+          <span class="badge b-amber">Clavier</span>
+        </div>
+        <ul class="tech-list">
+          <li><strong>Navigation Clavier :</strong> L'interface est entièrement utilisable sans souris via les touches <code>Tab</code>, <code>Entrée</code> et <code>Espace</code>.</li>
+          <li><strong>Focus Visuel :</strong> Utilisation de la pseudo-classe <code>:focus-visible</code> garantissant un indicateur visuel contrasté de la sélection.</li>
+          <li><strong>Lien d'évitement :</strong> <code>skip-link</code> en début de page pour accéder directement au contenu.</li>
+          <li><strong>Structures ARIA :</strong> Intégration d'<code>aria-live="polite"</code> pour les annonces de résultats de recherche et d'<code>aria-expanded</code> pour le menu hamburger.</li>
+        </ul>
+
+        <div class="code-section">
+          <div class="code-title">💻 Extrait : Aria-Live Announcer</div>
+          <pre><code><span class="keyword">function</span> <span class="function">announceToScreenReader</span>(message) {
+  <span class="keyword">let</span> announcer = document.<span class="function">getElementById</span>(<span class="string">'sr-announcer'</span>);
+  <span class="keyword">if</span> (!announcer) {
+    announcer = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    announcer.id = <span class="string">'sr-announcer'</span>;
+    announcer.setAttribute(<span class="string">'aria-live'</span>, <span class="string">'polite'</span>);
+    announcer.className = <span class="string">'sr-only'</span>;
+    document.body.<span class="function">appendChild</span>(announcer);
+  }
+  announcer.textContent = message;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔒 Sécurité & Intégrité du DOM</h2>
+        <div style="margin-bottom: 1rem;">
+          <span class="badge b-coral">Anti-XSS</span>
+          <span class="badge b-lavender">textContent</span>
+          <span class="badge b-teal">DOMParser</span>
+        </div>
+        <ul class="tech-list">
+          <li><strong>Bannissement de innerHTML :</strong> Exclusion totale de l'injection brute de HTML provenant de données externes (API).</li>
+          <li><strong>Injection via textContent :</strong> Recours aux méthodes d'écriture sécurisées traitant le contenu comme du texte brut.</li>
+          <li><strong>Sanitisation des données API :</strong> Utilisation d'un analyseur de document <code>DOMParser</code> en mémoire pour extraire le texte sain des descriptions complexes.</li>
+        </ul>
+
+        <div class="code-section">
+          <div class="code-title">💻 Extrait : Sanitisation DOMParser</div>
+          <pre><code><span class="keyword">function</span> <span class="function">stripHtml</span>(html) {
+  <span class="keyword">if</span> (!html) <span class="keyword">return</span> <span class="string">''</span>;
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> doc = <span class="keyword">new</span> <span class="function">DOMParser</span>().<span class="function">parseFromString</span>(html, <span class="string">'text/html'</span>);
+    <span class="keyword">return</span> doc.body.textContent || <span class="string">''</span>;
+  } <span class="keyword">catch</span> {
+    <span class="keyword">return</span> html.<span class="function">replace</span>(<span class="keyword">/&lt;[^&gt;]*&gt;/g</span>, <span class="string">''</span>);
+  }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO 8 : PERFORMANCE & API -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>🌍 Éco-conception & Performances</h2>
+        <p>Le projet respecte les normes environnementales numériques les plus strictes :</p>
+        <ul class="tech-list">
+          <li><strong>Poids drastique :</strong> La page complète (avec images) pèse moins de <strong>1 Mo</strong>. Les images sont compressées et les icônes utilisent du SVG inline.</li>
+          <li><strong>Requêtes minimisées :</strong> Moins de 15 requêtes HTTP au chargement (objectif &lt; 40 largement dépassé).</li>
+          <li><strong>Lazy Loading :</strong> Les images des événements se chargent uniquement lorsqu'elles apparaissent à l'écran (<code>loading="lazy"</code>).</li>
+          <li><strong>Animations écologiques :</strong> Les effets visuels (orbes d'arrière-plan) sont générés en pur CSS. Une media query <code>prefers-reduced-motion</code> désactive les animations pour économiser la batterie et soulager le CPU.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>📡 Gestion de l'API & Open Data</h2>
+        <p>L'application est branchée sur l'<strong>API Open Data de la région Île-de-France</strong>. Ce choix architectural permet d'avoir accès à une base de données en temps réel contenant plus de 50 000 événements authentiques, mis à jour quotidiennement.</p>
+        <p>Les données sont mappées à la volée dans le JS pour correspondre à notre modèle métier interne, rendant l'interface totalement agnostique de la source de données.</p>
+      </div>
+    </div>
+
+    <!-- DIAPO 9 : JUSTIFICATION DES FEATURES -->
+    <div class="card">
+      <h2>⚙️ Justification et Choix des Fonctionnalités</h2>
+      <p>Chaque fonctionnalité de l'application répond à un objectif précis d'ergonomie et de performance :</p>
+      <ul class="tech-list">
+        <li><strong>Recherche avec Debounce (300ms) :</strong> Offre un filtrage fluide et interactif tout en limitant les appels inutiles à l'API publique d'Île-de-France, ce qui soulage le CPU de l'appareil mobile.</li>
+        <li><strong>Filtres par Catégorie :</strong> Conçus sous forme de boutons tactiles ("pills") scrollables horizontalement sur mobile, ce qui optimise l'ergonomie au pouce sans encombrer la zone d'affichage.</li>
+        <li><strong>Fiche de Détail Dynamique (URLSearchParams) :</strong> L'ID de l'événement est extrait de l'URL pour charger dynamiquement les données. Ce choix permet de conserver l'historique de navigation du navigateur (bouton retour fonctionnel) et de rendre chaque fiche d'événement directement partageable via un lien unique.</li>
+        <li><strong>Partage d'Événement Résilient :</strong> Un bouton de copie d'URL utilise l'API Clipboard moderne, avec une bascule automatique sur un élément textuel temporaire (execCommand) pour assurer la compatibilité sur les anciens navigateurs ou les environnements non sécurisés (HTTP).</li>
+        <li><strong>Mécanisme de Secours (Fallback) :</strong> En cas de défaillance réseau ou de coupure de l'API publique, l'application charge automatiquement des données locales optimisées. L'utilisateur n'est jamais confronté à un écran blanc.</li>
+      </ul>
+    </div>
+
+    <!-- DIAPO 10 : METHODOLOGIE ET ORGANISATION -->
+    <div class="card">
+      <h2>📅 Organisation du Projet & Méthodologie</h2>
+      <p>Le développement de VillaNova a suivi une planification rigoureuse découpée en phases complémentaires :</p>
+      <ul class="tech-list">
+        <li><strong>Phase 1 : Cadrage, UX et Maquettage (Jour 1)</strong><br>Analyse de la cible (18-40 ans), création du moodboard inspiré de la charte graphique éditoriale du magazine <em>Le Bonbon</em>, et conception des maquettes fonctionnelles.</li>
+        <li><strong>Phase 2 : Structure HTML5 Sémantique (Jour 2)</strong><br>Bâtiment de l'ossature HTML sémantique du site. Définition des rôles ARIA, des structures de contenu (header, nav, main, aside, footer) et mise en place des techniques de chargement asynchrone des images (lazy loading).</li>
+        <li><strong>Phase 3 : Intégration SASS Modulaire (Jour 3)</strong><br>Mise en place de l'architecture SASS 7-1, codage du responsive Mobile-First via des grilles Grid/Flexbox flexibles, et stylisation des états interactifs (hover et focus-visible).</li>
+        <li><strong>Phase 4 : Dynamisme JavaScript & API (Jours 4 & 5)</strong><br>Connexion à l'API Explore d'Île-de-France, programmation des algorithmes de filtrage dynamique, sanitisation des descriptions riches et implémentation du mode de repli.</li>
+      </ul>
+    </div>
+
+    <!-- DIAPO 11 : AXES D'AMÉLIORATION & PERSPECTIVES -->
+    <div class="card">
+      <h2>🚀 Axes d'Amélioration & Perspectives</h2>
+      <div class="grid-2" style="margin-top: 1.5rem; gap: 2rem;">
+        <div>
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--coral); margin-bottom: 0.75rem;">Améliorations Techniques (Court Terme)</h3>
+          <ul class="tech-list">
+            <li><strong>Persistance Locale (Favoris) :</strong> Sauvegarde locale via l'API <code>localStorage</code> pour retrouver ses événements favoris hors-ligne.</li>
+            <li><strong>Progressive Web App (PWA) :</strong> Intégration d'un <code>Service Worker</code> et d'un <code>manifest.json</code> pour rendre l'application installable et utilisable 100% hors-ligne.</li>
+            <li><strong>Mode Sombre & Persistance :</strong> Commutateur de thème fluide avec détection système (<code>prefers-color-scheme</code>) et stockage en local.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--teal); margin-bottom: 0.75rem;">Optimisations & Perspectives IA (Moyen Terme)</h3>
+          <ul class="tech-list">
+            <li><strong>Dynamic WebP Converter :</strong> Service d'optimisation d'images à la volée côté serveur pour compresser les visuels distants lourds de l'API.</li>
+            <li><strong>Recommandations éco-conçues (IA locale) :</strong> Algorithme de suggestion léger s'exécutant entièrement côté client pour préserver l'empreinte carbone et respecter la confidentialité des données de l'utilisateur.</li>
+            <li><strong>Résumés intelligents d'événements :</strong> Génération de descriptions d'événements ultra-synthétiques pour réduire la quantité de données transférées.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAPO 12 : QR CODE ET DÉMO EN DIRECT (ACCÈS MOBILE) -->
+    <div class="card" style="border-left: 5px solid var(--teal); margin-bottom: 2rem;">
+      <div class="qr-container">
+        <div style="flex: 1; padding-right: 1rem;">
+          <h2>📱 Accès Mobile & Démonstration en Direct</h2>
+          <p>Pour faciliter l'évaluation par le jury en conditions réelles, l'application VillaNova a été déployée en ligne. Scannez le QR Code ci-contre avec votre smartphone pour tester instantanément le comportement responsive de l'application sur un véritable appareil mobile.</p>
+        </div>
+        <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.05);">
+          <img src="assets/images/maquettes/qr-code.png" alt="QR Code d'accès à VillaNova" style="width: 140px; height: 140px; display: block;">
+        </div>
       </div>
     </div>
 

@@ -1,0 +1,139 @@
+// ============================================
+// VillaNova — About & Footer
+// ============================================
+
+// --- About ---
+.about {
+  padding: $space-3xl $container-padding;
+  text-align: center;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  background: white;
+
+  &__content {
+    @include container;
+    max-width: 600px;
+  }
+
+  &__heading {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: $space-md;
+    color: $color-text-primary;
+    @include desktop { font-size: 2.5rem; }
+  }
+
+  &__text {
+    color: $color-text-secondary;
+    margin-bottom: $space-lg;
+    line-height: 1.7;
+    font-size: 1.125rem;
+  }
+
+  &__badges {
+    display: flex;
+    justify-content: center;
+    gap: $space-md;
+    flex-wrap: wrap;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-xs $space-md;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $color-text-secondary;
+    background: $color-bg-elevated;
+    border-radius: $radius-full;
+  }
+}
+
+// --- Footer ---
+.site-footer {
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding: $space-2xl $container-padding $space-lg;
+  background: $color-bg-primary;
+}
+
+.footer {
+  &__content {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+    text-align: center;
+    margin-bottom: $space-xl;
+
+    @include tablet {
+      grid-template-columns: 1fr 1fr 1fr;
+      text-align: left;
+      align-items: start;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xs;
+    @include tablet { align-items: flex-start; }
+  }
+
+  &__logo { font-size: 1.5rem; }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: $color-text-primary;
+  }
+
+  &__tagline {
+    font-size: 0.875rem;
+    color: $color-text-tertiary;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-sm;
+    @include tablet { align-items: flex-start; }
+  }
+
+  &__link {
+    font-size: 0.9375rem;
+    color: $color-text-secondary;
+    font-weight: 500;
+    @include transition(color);
+    &:hover { color: $color-accent-coral; }
+  }
+
+  &__eco {
+    display: flex;
+    justify-content: center;
+    @include tablet { justify-content: flex-end; }
+  }
+
+  &__eco-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-xs $space-md;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: darken($color-accent-teal, 20%);
+    background: rgba($color-accent-teal, 0.1);
+    border-radius: $radius-full;
+  }
+
+  &__copyright {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: $color-text-tertiary;
+    padding-top: $space-md;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+}
